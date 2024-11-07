@@ -17,6 +17,21 @@ df.loc[[1, 2], ['first', 'last']]
 df.loc[12:18, ['first', 'last']]
 
 ```
+# Indexes
+```Python
+# Why setting index is important?
+df.set_index('email')
+df.index
+
+# We wont be able to do the below (search by email) had we not set an index on this column
+df.loc('hstjldj@gmail.com')
+
+Also, if after setting the index as above, we do a:
+df.loc(2)
+We will get a type error!
+
+
+```
 
 # Transform from dataframe to other formats
 
@@ -26,7 +41,8 @@ df.loc[12:18, ['first', 'last']]
 india_df.to_json('data/modified.json', orient='records', lines=True)
 
 # SQL
-# Replace existing table data (if it exist already. Without if_exists, in case the table exists, it will throw an error)
+# Replace existing table data (if it exist already. Without if_exists, in case the table exists, 
+# it will throw an error)
 india_df.to_sql('sample_table', engine, if_exists='replace')
 
 # Read using a specific query
