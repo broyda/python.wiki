@@ -30,6 +30,12 @@ Also, if after setting the index as above, we do a:
 df.loc(2)
 We will get a type error!
 
+But 
+df.iloc(2) will still work...
+
+what if we want to reset and check using the old default index  
+df.reset_index(inplace=True)
+df.loc(0) will work this time around
 
 ```
 
