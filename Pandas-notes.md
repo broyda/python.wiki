@@ -7,5 +7,30 @@ df['email'] vs df.email # its better to use bracket notation because their may b
 # Access indexed location
 df.iloc(0)
 
-# Data structure of a dataframe is kind of transposed as iloc(0,3) shows first column, second column, third column and so on
+# Data structure of a dataframe is kind of transposed as iloc([0,2]) shows first column, second column, 
+# third column and so on
+
+Below is saying, give me the first and last name of second and third rows
+df.loc[[1, 2], ['first', 'last']]
+
+# List slicing (12 to 18th row)
+df.loc[12:18, ['first', 'last']]
+
+```
+
+# Transform from dataframe to other formats
+
+```python
+# JSON
+# Save json in list format (instead of the default dictionary format with pretty print)
+india_df.to_json('data/modified.json', orient='records', lines=True)
+
+# SQL
+# Replace existing table data (if it exist already. Without if_exists, in case the table exists, it will throw an error)
+india_df.to_sql('sample_table', engine, if_exists='replace')
+
+# Read using a specific query
+sql_df = pd.read_sql_query('SELECT * FROM sample_table', engine, index_col='Respondent')
+
+
 ```
