@@ -56,3 +56,10 @@ sql_df = pd.read_sql_query('SELECT * FROM sample_table', engine, index_col='Resp
 
 
 ```
+
+# Filter data
+```python
+Find mean, max and min of a distance column
+df.groupby('store').agg({'Distance' : ['mean', 'max', 'min']})
+
+```
