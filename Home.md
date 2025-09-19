@@ -17,9 +17,11 @@ py -3.11 script.py
 ```
 py -3.11 -m venv myenv
 myenv\Scripts\activate
-Now any python or pip inside this environment will use Python 3.11.
-
-
-
-
 ```
+Now any python or pip inside this environment will use Python 3.11.  
+Start the backend  
+```
+uvicorn main:app --reload --port 8000
+```
+
+
